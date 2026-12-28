@@ -14,6 +14,52 @@ Snippet
 		(block
 			(comment))))
 
+===============================
+Snippet with block placeholder
+===============================
+
+(site) {
+	handle {
+		{block}
+		reverse_proxy {args[0]}
+	}
+}
+
+---
+
+(source_file
+	(snippet_definition
+		(snippet_name)
+		(block
+			(directive
+				(directive_name)
+				(block
+					(placeholder)
+					(directive
+						(directive_name)
+						(placeholder)))))))
+
+=====================================
+Snippet with keyed block placeholder
+=====================================
+
+(site) {
+	handle {
+		{blocks.foo}
+	}
+}
+
+---
+
+(source_file
+	(snippet_definition
+		(snippet_name)
+		(block
+			(directive
+				(directive_name)
+				(block
+					(placeholder))))))
+
 ===========================
 Snippet between Site blocks
 ===========================
